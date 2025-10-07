@@ -1,0 +1,33 @@
+<form>
+    <div class="mb-3" [hidden]="ajout">
+      <label class="form-label">ID Catégorie Martionnelle</label>
+      <input
+        type="text"
+        [(ngModel)]="marque.idMar"
+        name="idMarque"
+        class="form-control w-25"
+        readonly
+      />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Nom Catégorie</label>
+      <input
+        type="text"
+        [(ngModel)]="marque.nomMar"
+        name="nomMarque"
+        class="form-control"
+        placeholder="Entrez un nom de catégorie..."
+        required
+      />
+    </div>
+    <div class="mt-2">
+      <button
+        type="button"
+        [disabled]="!marque.nomMar"
+        class="btn btn-success"
+        (click)="saveMarque()"
+      >
+        {{ ajout ? 'Ajouter' : 'Modifier' }}
+      </button>
+    </div>
+  </form>

@@ -1,0 +1,61 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-6">
+      <form class="form-inline">
+        <div class="form-group mx-sm-3 mb-2 mt-2">
+          <label>Search by Name</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="nomTv"
+            name="nomTv"
+            placeholder="Enter TV name"
+          />
+          <button
+            type="button"
+            (click)="rechercherTvs()"
+            class="btn btn-primary mb-2 ml-2"
+          >
+            Search
+          </button>
+        </div>
+      </form>
+    </div>
+    <div class="col-md-6">
+      <div class="form-group mx-sm-3 mb-2 mt-2">
+        <label>Instant Search</label>
+        <input
+          class="form-control"
+          #searchTerm
+          (keyup)="onKeyUp(searchTerm.value)"
+          placeholder="Search by name or brand"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Date</th>
+            <th>Marque</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tv of tvs">
+            <td>{{ tv.idTv }}</td>
+            <td>{{ tv.nomTv }}</td>
+            <td>{{ tv.prixTv }}</td>
+            <td>{{ tv.dateCreation | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ tv.marque?.nomMar || 'N/A' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

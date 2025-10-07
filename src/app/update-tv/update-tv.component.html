@@ -1,0 +1,76 @@
+<div class="container">
+  <h2>Modifier un TV</h2>
+  <div *ngIf="loading" class="text-center">
+    <p>Chargement...</p>
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+  <form (ngSubmit)="updateTv()" #suppForm="ngForm">
+    <div hidden class="form-group">
+      <label>ID TV</label>
+      <input
+        type="number"
+        [(ngModel)]="currentTv.idTv"
+        name="idTv"
+        class="form-control"
+      />
+    </div>
+    <div class="form-group">
+      <label>Nom TV</label>
+      <input
+        type="text"
+        [(ngModel)]="currentTv.nomTv"
+        name="nomTv"
+        class="form-control"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label>Prix TV</label>
+      <input
+        type="number"
+        [(ngModel)]="currentTv.prixTv"
+        name="prixTv"
+        class="form-control"
+        required
+        min="0"
+      />
+    </div>
+   
+    <div class="form-group">
+      <label>Date Création</label>
+      <input
+        type="date"
+        [ngModel]="currentTv.dateCreation | date: 'yyyy-MM-dd'"
+        (ngModelChange)="currentTv.dateCreation = $event"
+        name="dateCreation"
+        class="form-control"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label>Marque</label>
+      <select
+        [(ngModel)]="updatedMarId"
+        name="idMar"
+        class="form-control"
+        required
+      >
+        <option [ngValue]="null" disabled>Sélectionnez une marque</option>
+        <option *ngFor="let mar of marques; trackBy: trackByMarque" [ngValue]="mar.idMar">
+          {{ mar.nomMar }}
+        </option>
+      </select>
+    </div>
+    <div class="mt-2">
+      <button
+        type="submit"
+        [disabled]="!suppForm.valid"
+        class="btn btn-success"
+      >
+        Modifier
+      </button>
+    </div>
+  </form>
+</div>

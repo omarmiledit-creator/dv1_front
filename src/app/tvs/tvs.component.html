@@ -1,0 +1,60 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+
+      <div *ngIf="loading" class="text-center">
+        <h3>Chargement...</h3>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+
+      <table class="table table-striped" *ngIf="!loading && !errorMessage">
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Date Création</th>
+            <th>Marque</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tv of tvs; track tv.idTv; let index = $index; let nbr = $count; let last = $last) {
+            <tr>
+              <td>{{ index + 1 }}</td>
+              <td>{{ tv.idTv }}</td>
+              <td>{{ tv.nomTv }}</td>
+              <td>{{ tv.prixTv }}</td>
+              <td>{{ tv.dateCreation | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ tv.marque.nomMar }}</td>
+              @if(authService.isAdmin()) {
+                <td>
+                  <a class="btn btn-danger btn-sm me-1" (click)="supprimerTv(tv)">Supprimer</a>
+                  <a class="btn btn-success btn-sm" [routerLink]="['/updateTv', tv.idTv]">Modifier</a>
+                </td>
+              }
+            </tr>
+            @if (last) {
+              <tr>
+                <td colspan="9" class="text-center">
+                  <h5>Nombre total : {{ nbr }}</h5>
+                </td>
+              </tr>
+            }
+          } @empty {
+            <tr>
+              <td colspan="9" class="text-center">
+                <h5>Aucun TV trouvé !</h5>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+</div>
